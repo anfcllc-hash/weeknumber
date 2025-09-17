@@ -1,0 +1,41 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Week Number Options</title>
+  <style>
+    body{font:14px/1.6 system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:24px;max-width:720px;color:#0f172a}
+    .row{margin:12px 0}
+    select{padding:6px 8px}
+    .note{color:#475569}
+    .card{border:1px solid #e5e7eb;border-radius:10px;padding:16px;background:#f8fafc}
+  </style>
+</head>
+<body>
+  <h1>Week Number – Options</h1>
+  <div class="card">
+    <div class="row">
+      <label for="mode">Week rule:</label>
+      <select id="mode">
+        <option value="ISO">ISO (Mon–Sun, week 1 = first week with a Thursday)</option>
+        <option value="US">US (Sun–Sat, week 1 contains Jan 1)</option>
+      </select>
+    </div>
+    <p class="note">The toolbar badge updates automatically. The popup uses the same rule.</p>
+  </div>
+
+  <script>
+    const DEFAULTS = { mode: "ISO" };
+    function getSettings(){ return new Promise(r=>chrome.storage.sync.get(DEFAULTS, r)); }
+    function setSettings(v){ return new Promise(r=>chrome.storage.sync.set(v, r)); }
+    (async () => {
+      const modeSel = document.getElementById("mode");
+      const s = await getSettings();
+      modeSel.value = s.mode;
+      modeSel.addEventListener("change", async () => {
+        await setSettings({ mode: modeSel.value });
+      });
+    })();
+  </script>
+</body>
+</html>

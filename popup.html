@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Week Numbers</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="header">
+    <div class="title">
+      <span id="modeLabel"></span> Week <span id="currentWeek"></span>
+    </div>
+    <div class="controls">
+      <select id="modeSelect" title="Week rule">
+        <option value="ISO">ISO (Mon–Sun)</option>
+        <option value="US">US (Sun–Sat)</option>
+      </select>
+      <button id="minus">−</button>
+      <button id="plus">+</button>
+      <a id="gear" href="options.html" target="_blank" title="Options">⚙</a>
+    </div>
+  </div>
+  <div id="rangeLabel" class="range-label"></div>
+  <ul id="weeksList" class="weeks-list"></ul>
+
+  <script src="popup.js"></script>
+</body>
+</html>
