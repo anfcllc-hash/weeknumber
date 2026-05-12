@@ -1,0 +1,13 @@
+# Example keyword file for --keywords flag
+# One search term per line; lines starting with # are ignored
+
+iphone 13
+macbook pro
+gaming console
+power drill
+guitar
+camera
+tablet
+smartwatch
+air fryer
+robot vacuum
